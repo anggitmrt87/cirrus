@@ -103,7 +103,7 @@ jobs:
             sudo fallocate -l 8G /mnt/kernel.swap
             sudo chmod 600 /mnt/kernel.swap
             sudo mkswap /mnt/kernel.swap
-            sudo swapon /mnt/kernel.swap
+            sudo swapon /mnt/kernel.swap || echo "Warning: swapon failed (not permitted in this container), continuing without swap"
             free -h
             df -h /
 
