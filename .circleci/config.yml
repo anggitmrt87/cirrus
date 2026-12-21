@@ -11,8 +11,8 @@ jobs:
       LC_ALL: "C.UTF-8"
 
       # ---- Kernel config ----
-      DEVICE_CODENAME: "chime"
-      DEVICE_DEFCONFIG: "vendor/bengal-perf_defconfig vendor/extra/kernelsu.config"
+      DEVICE_CODENAME: "whyred"
+      DEVICE_DEFCONFIG: "vendor/xiaomi/sdm660_defconfig vendor/xiaomi/whyred.config vendor/extra/ksu.config"
       DEVICE_LIST: ""
 
       BUILD_USER: "builder"
@@ -20,8 +20,8 @@ jobs:
       KERNEL_NAME: "Reborn-kernel"
 
       # ---- NO token embedded here. GIT_TOKEN is injected at clone time. ----
-      KERNEL_SOURCE: "https://github.com/MRT-project/kernel_xiaomi_chime_sm6115"
-      KERNEL_BRANCH: "hyperos"
+      KERNEL_SOURCE: "https://github.com/anggitmrt87/android_kernel_xiaomi_sdm660_southwest-ng"
+      KERNEL_BRANCH: "main"
       ANYKERNEL: "https://github.com/anggitmrt87/AnyKernel3.git"
       ANYKERNEL_BRANCH: "master"
       ARCH: "arm64"
@@ -41,10 +41,10 @@ jobs:
       GCC32_BRANCH: "android-msm-redbull-4.19-android14-qpr3"
 
       # ---- Build ----
-      TYPE_IMAGE: "Image.gz"
-      BUILD_DTBO: "true"
+      TYPE_IMAGE: "Image.gz-dtb"
+      BUILD_DTBO: "false"
       DISABLE_LOCALVERSION_ST: "true"
-      INCLUDE_DTB: "true"
+      INCLUDE_DTB: "false"
       DTB_PATH: "arch/arm64/boot/dts/vendor/qcom/bengal.dtb"
       GENERATE_NEW_CONFIG: "false"
 
@@ -94,6 +94,18 @@ jobs:
             pipx install telegram-send || pipx upgrade telegram-send
             sudo ln -snf /usr/share/zoneinfo/"$TZ" /etc/localtime && echo "$TZ" | sudo tee /etc/timezone
             sudo apt-get clean
+
+      - run:
+          name: "Add swap"
+          command: |
+            set -euxo pipefail
+            sudo swapoff -a || true
+            sudo fallocate -l 8G /mnt/kernel.swap
+            sudo chmod 600 /mnt/kernel.swap
+            sudo mkswap /mnt/kernel.swap
+            sudo swapon /mnt/kernel.swap
+            free -h
+            df -h /
 
       # ---- ccache restore ----
       - restore_cache:
