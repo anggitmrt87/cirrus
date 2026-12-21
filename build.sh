@@ -137,17 +137,17 @@ setup_toolchain() {
             "CC=$cc_value"
             "AR=llvm-ar"
             "NM=llvm-nm"
-            "LD=ld.lld -S"
+            "LD=ld.lld"
             "OBJCOPY=llvm-objcopy"
             "OBJDUMP=llvm-objdump"
             "STRIP=llvm-strip"
             "CLANG_TRIPLE=$BUILD_CLANG_TRIPLE"
             "CROSS_COMPILE=$BUILD_CROSS_COMPILE"
             "CROSS_COMPILE_ARM32=$BUILD_CROSS_COMPILE_ARM32"
-            "CROSS_COMPILE_COMPAT=$BUILD_CROSS_COMPILE_COMPAT"
             "LLVM=1"
             "LLVM_IAS=1"
-            "INSTALL_MOD_STRIP=1"
+            "HOSTCC=gcc"
+            "HOSTCXX=g++"
         )
     fi
 }
